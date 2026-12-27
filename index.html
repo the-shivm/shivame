@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Love Letter</title>
+  <link rel="preload" as="image" href="poster.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" id="stage" data-state="loading">
+    <video
+      id="letterVideo"
+      class="letter-media"
+      src="my_video.mp4"
+      poster="poster.jpg"
+      autoplay
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      disablepictureinpicture
+      disableremoteplayback
+      aria-label="Love letter portrait video"
+    ></video>
+
+    <div class="corner-actions" id="cornerActions">
+      <button
+        id="replayBtn"
+        class="corner-btn"
+        type="button"
+        hidden
+        aria-label="Replay love letter"
+        title="Replay"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.7" />
+          <path d="M4 4v4.7h4.7" />
+        </svg>
+      </button>
+
+      <button
+        id="fullscreenBtn"
+        class="corner-btn"
+        type="button"
+        hidden
+        aria-label="Toggle fullscreen"
+        title="Fullscreen"
+      >
+        <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" />
+        </svg>
+        <svg class="icon-compress" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

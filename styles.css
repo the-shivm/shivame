@@ -1,0 +1,142 @@
+:root {
+  --bg-void: #000000;
+  --bg-obsidian: #050409;
+  --ink-primary: #f7f2ec;
+  --ink-muted: rgba(247, 242, 236, 0.72);
+  --accent-rose: #e8909c;
+  --surface-glass: rgba(12, 10, 16, 0.56);
+  --border-hairline: rgba(247, 242, 236, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, var(--bg-obsidian) 0%, var(--bg-void) 72%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.letter-media {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+}
+
+.corner-btn:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: 3px;
+}
+
+.corner-actions {
+  position: fixed;
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.stage.controls-visible .corner-actions,
+.stage[data-state="ended"]:focus-within .corner-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.corner-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.corner-btn:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-rose);
+}
+
+.corner-btn:active {
+  transform: scale(0.95);
+}
+
+.corner-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-compress {
+  display: none;
+}
+
+:fullscreen .icon-expand,
+:-webkit-full-screen .icon-expand {
+  display: none;
+}
+
+:fullscreen .icon-compress,
+:-webkit-full-screen .icon-compress {
+  display: block;
+}
+
+/* On portrait mobile viewports, keep the frame edge-to-edge */
+@media (max-aspect-ratio: 9/15) {
+  .stage {
+    background: var(--bg-void);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner-actions,
+  .corner-btn {
+    transition: none;
+  }
+}
